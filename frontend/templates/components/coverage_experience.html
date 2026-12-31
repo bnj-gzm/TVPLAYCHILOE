@@ -1,0 +1,50 @@
+<section class="coverage-experience" id="cobertura" data-map-localities='{{ localities | tojson }}' data-map-offices='{{ contact.offices | tojson }}' data-whatsapp-number="{{ contact.whatsapp_number }}" data-map-tile-url="{{ map_tile_url }}" data-map-tile-attribution="{{ map_tile_attribution | e }}" data-map-center='{{ map_center | tojson }}'>
+  <div class="coverage-experience-heading section-wrap">
+    <div class="eyebrow dark"><span></span> COBERTURA TV PLAY</div>
+    <h2>Conectamos los lugares<br>que hacen único a <em>Chiloé.</em></h2>
+    <p>Una vista territorial para explorar las localidades de servicio, consultar planes y encontrar las oficinas publicadas. La cobertura se verifica para cada dirección.</p>
+  </div>
+  <div class="coverage-dashboard section-wrap">
+    <div class="map-stage">
+      <div id="coverage-map" class="coverage-map" role="application" aria-label="Mapa interactivo de oficinas y localidades de Chiloé"></div>
+      <div class="map-topline"><span class="map-live-dot"></span> TERRITORIO CONECTADO <span>CHILOÉ · CHILE</span></div>
+      <div class="map-legend"><span><i class="legend-dot"></i> Oficina TV Play</span><span><i class="legend-service-dot"></i> Localidad de servicio</span></div>
+      <div class="map-config-status" id="map-config-status" role="status" hidden></div>
+    </div>
+    <aside class="map-info-panel" aria-live="polite">
+      <div class="map-info-eyebrow"><span>LOCALIDAD SELECCIONADA</span><b aria-hidden="true">⌖</b></div>
+      <h3 id="selected-locality-name">Dalcahue</h3>
+      <p id="selected-locality-note">Localidad referencial. La factibilidad se confirma por dirección.</p>
+      <div class="map-locality-controls" role="group" aria-label="Selecciona una localidad">
+        {% for locality in localities %}<button type="button" class="map-locality-button{% if loop.first %} is-active{% endif %}" data-map-locality="{{ locality.key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ locality.name }}</button>{% endfor %}
+      </div>
+      <div class="map-plan-summary"><span class="panel-label">PLANES PUBLICADOS</span><div id="selected-plan-summary"></div><a id="selected-plans-link" class="text-link" href="{{ url_for('plans') }}">Ver planes de Dalcahue <span aria-hidden="true">↗</span></a></div>
+      <div class="map-office-summary"><span class="panel-label">OFICINA PUBLICADA</span><div id="selected-office-details"></div></div>
+      <figure class="map-photo-accent"><img src="{{ url_for('static', filename='img/palafitos-castro.jpg') }}" alt="Palafitos de Castro junto al mar" loading="lazy" width="1920" height="1280"><figcaption>CHILOÉ · TERRITORIO Y COMUNIDAD</figcaption></figure>
+    </aside>
+  </div>
+  <div class="coverage-lower section-wrap">
+    <section class="office-map-section" aria-labelledby="office-map-title">
+      <div class="eyebrow dark"><span></span> OFICINAS TV PLAY</div>
+      <h3 id="office-map-title">Encuentra tu oficina.</h3>
+      <p class="section-lede">Selecciona una oficina para ubicar su localidad en el mapa y abrir la dirección publicada en Google Maps.</p>
+      <div class="office-map-choices">{% for office in contact.offices %}<button type="button" class="office-map-choice" data-office-locality="{{ office.key }}"><span class="office-choice-pin" aria-hidden="true">⌖</span><span><strong>{{ office.locality }}</strong><small>{{ office.address }}</small></span><span class="choice-arrow" aria-hidden="true">↗</span></button>{% endfor %}</div>
+      <p class="map-reference-note">Las oficinas se ubican usando sus direcciones publicadas. Castro se muestra como referencia de servicio, no como oficina. La disponibilidad depende de la factibilidad técnica en cada dirección.</p>
+    </section>
+    <section class="coverage-inquiry" aria-labelledby="coverage-inquiry-title">
+      <div class="eyebrow"><span></span> CONSULTA DE FACTIBILIDAD</div>
+      <h3 id="coverage-inquiry-title">¿Llegamos hasta tu hogar?</h3>
+      <p>Envíanos tu localidad y dirección o sector. La cobertura queda sujeta a verificación técnica.</p>
+      <form class="coverage-inquiry-form" data-coverage-inquiry>
+        <label for="inquiry-locality">Localidad</label>
+        <select id="inquiry-locality" name="localidad" required>{% for locality in localities %}<option value="{{ locality.name }}">{{ locality.name }}</option>{% endfor %}</select>
+        <label for="inquiry-address">Dirección o sector</label>
+        <input id="inquiry-address" name="direccion" type="text" autocomplete="street-address" maxlength="180" placeholder="Calle, número o sector" required>
+        <label for="inquiry-phone">Número de contacto <span>(opcional)</span></label>
+        <input id="inquiry-phone" name="contacto" type="tel" autocomplete="tel" maxlength="40" placeholder="+56 9 ...">
+        <button class="button button-violet" type="submit">Consultar por WhatsApp <span aria-hidden="true">↗</span></button>
+        <p class="inquiry-privacy">Los datos se incorporan al mensaje de WhatsApp y no se guardan en este sitio.</p>
+      </form>
+    </section>
+  </div>
+</section>

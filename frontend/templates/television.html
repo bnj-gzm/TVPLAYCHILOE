@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<section class="page-hero television-hero">
+  <div class="television-hero-copy"><div class="eyebrow"><span></span> TELEVISIÓN TV PLAY</div><h1>Un espacio para<br><em>cada historia.</em></h1><p>Televisión HD y una parrilla con contenidos para distintos momentos del día.</p><a class="button button-violet" href="{{ channel_guide_url }}" target="_blank" rel="noopener noreferrer">Ver parrilla de canales <span aria-hidden="true">↗</span></a></div>
+  <div class="television-hero-art" aria-hidden="true"><div class="tv-orbit tv-orbit-one"></div><div class="tv-orbit tv-orbit-two"></div><div class="tv-display"><span>TV PLAY · CHILOÉ</span><b>▶</b><strong>CONTENIDOS<br>PARA COMPARTIR</strong><small>TELEVISIÓN HD</small></div><i class="tv-art-spark spark-a"></i><i class="tv-art-spark spark-b"></i></div>
+</section>
+<section class="content-section section-wrap television-content">
+  <div class="television-section-intro"><div><div class="eyebrow dark"><span></span> EXPLORA LA PARRILLA</div><h2>Canales para<br><em>cada momento.</em></h2></div><p>La plataforma oficial organiza sus contenidos en estas categorías. Abre la parrilla para revisar los canales disponibles.</p></div>
+  <div class="category-grid television-category-grid">{% for label in channel_categories %}<article class="category-card television-category-card"><span class="category-index">0{{ loop.index }}</span><span class="category-symbol" aria-hidden="true">{% if loop.index == 1 %}▣{% elif loop.index == 2 %}◈{% elif loop.index == 3 %}⌖{% elif loop.index == 4 %}✦{% elif loop.index == 5 %}✳{% elif loop.index == 6 %}◉{% else %}♫{% endif %}</span><h3>{{ label }}</h3></article>{% endfor %}</div>
+  <a class="television-guide-card" href="{{ channel_guide_url }}" target="_blank" rel="noopener noreferrer"><span class="guide-card-mark" aria-hidden="true">↗</span><span><small>PLATAFORMA OFICIAL</small><strong>Explora todos los canales y categorías</strong></span><b>Ver parrilla <span aria-hidden="true">↗</span></b></a>
+</section>
+{% endblock %}

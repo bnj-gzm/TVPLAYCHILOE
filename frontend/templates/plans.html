@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+{% include "components/plan_picker.html" %}
+<section class="simple-cta"><h2>¿Tienes una dirección en mente?</h2><p>Consulta la factibilidad de servicio en tu sector.</p><a class="button button-violet" href="{{ url_for('coverage') }}">Consultar cobertura <span aria-hidden="true">↗</span></a></section>
+{% endblock %}
