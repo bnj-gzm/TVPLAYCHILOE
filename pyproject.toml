@@ -1,2 +1,12 @@
+[project]
+name = "tvplaychiloe"
+version = "1.0.0"
+description = "Sitio web Flask de TV Play Chiloé"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "Flask>=3.0,<4.0",
+    "gunicorn>=22.0,<24.0",
+]
+
 [tool.vercel]
 entrypoint = "backend.app:app"
